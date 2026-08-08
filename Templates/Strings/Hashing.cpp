@@ -80,9 +80,12 @@ public:
         return H.h1==h1&&H.h2==h2;
     }
     string GetString()
-    {
-        return string(d.begin(),d.end());
-    }
+{
+    string res = "";
+    for (char c : d)
+        res += (c + 'a' - 1);  // undo the offset
+    return res;
+}
     pair<int,int>GetHash()
     {
         return {h1,h2};
