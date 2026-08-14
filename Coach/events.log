@@ -1,0 +1,137 @@
+{"t": "2026-10-24T10:48", "ev": "start", "id": "1085"}
+{"t": "2026-10-24T10:51", "ev": "no_idea", "id": "1085", "min": 3}
+{"t": "2026-10-24T10:51", "ev": "start", "id": "1085"}
+{"t": "2026-10-24T10:52", "ev": "abandon", "id": "1085", "min": 1}
+{"t": "2026-10-24T10:52", "ev": "session_off"}
+{"t": "2026-10-24T10:52", "ev": "start", "id": "1085"}
+{"t": "2026-10-24T10:52", "ev": "no_idea", "id": "1085", "min": 0}
+{"t": "2026-10-24T11:02", "ev": "session_off"}
+{"t": "2026-10-24T11:07", "ev": "start", "id": "1085"}
+{"t": "2026-10-24T11:10", "ev": "abandon", "id": "1085", "min": 3}
+{"t": "2026-10-24T11:10", "ev": "session_off"}
+{"t": "2026-10-24T11:15", "ev": "start", "id": "1085"}
+{"t": "2026-10-24T11:25", "ev": "alert", "kind": "timer_read"}
+{"t": "2026-10-24T11:45", "ev": "alert", "kind": "timer_no_idea"}
+{"t": "2026-10-24T11:52", "ev": "alert", "kind": "timer_hint2"}
+{"t": "2026-10-24T11:59", "ev": "alert", "kind": "timer_hint3"}
+{"t": "2026-10-24T12:15", "ev": "alert", "kind": "timer_hard_stop"}
+{"t": "2026-10-24T13:59", "ev": "no_idea", "id": "1085", "min": 164}
+{"t": "2026-10-24T15:00", "ev": "done", "id": "1085", "min": null}
+{"t": "2026-10-24T16:34", "ev": "start", "id": "1633"}
+{"t": "2026-10-24T16:44", "ev": "alert", "kind": "timer_read"}
+{"t": "2026-10-24T16:45", "ev": "no_idea", "id": "1633", "min": 11}
+{"t": "2026-10-25T20:54", "ev": "nag", "kind": "no_start"}
+{"t": "2026-10-25T22:55", "ev": "missed_session"}
+{"t": "2026-10-26T00:21", "ev": "start", "id": "1633"}
+{"t": "2026-10-26T00:31", "ev": "alert", "kind": "timer_read"}
+{"t": "2026-10-26T00:51", "ev": "alert", "kind": "timer_no_idea"}
+{"t": "2026-10-26T01:00", "ev": "alert", "kind": "timer_hint2"}
+{"t": "2026-10-26T01:05", "ev": "alert", "kind": "timer_hint3"}
+{"t": "2026-10-26T01:05", "ev": "no_idea", "id": "1633", "min": 44}
+{"t": "2026-10-26T02:02", "ev": "start", "id": "1633"}
+{"t": "2026-10-26T02:04", "ev": "no_idea", "id": "1633", "min": 2}
+{"t": "2026-10-26T22:56", "ev": "missed_session"}
+{"t": "2026-10-27T16:29", "ev": "start", "id": "1635"}
+{"t": "2026-10-27T16:39", "ev": "alert", "kind": "timer_read"}
+{"t": "2026-10-27T16:59", "ev": "alert", "kind": "timer_no_idea"}
+{"t": "2026-10-27T17:06", "ev": "alert", "kind": "timer_hint2"}
+{"t": "2026-10-27T17:13", "ev": "alert", "kind": "timer_hint3"}
+{"t": "2026-10-27T17:29", "ev": "alert", "kind": "timer_hard_stop"}
+{"t": "2026-10-27T17:48", "ev": "done", "id": "1635", "min": 79}
+{"t": "2026-10-27T17:53", "ev": "done", "id": "1635", "min": null, "subs": 9, "blocker": "resubmitted without finding the cause"}
+{"t": "2026-10-27T18:36", "ev": "done", "id": "1635", "min": null, "subs": 9, "blocker": "resubmitted without finding the cause"}
+{"t": "2026-10-27T18:40", "ev": "start", "id": "1633"}
+{"t": "2026-10-27T18:40", "ev": "done", "id": "1633", "min": 0, "blocker": "got it after coin combinations"}
+{"t": "2026-10-27T18:42", "ev": "start", "id": "1636"}
+{"t": "2026-10-27T18:52", "ev": "alert", "kind": "timer_read"}
+{"t": "2026-10-27T19:12", "ev": "alert", "kind": "timer_no_idea"}
+{"t": "2026-10-27T19:19", "ev": "alert", "kind": "timer_hint2"}
+{"t": "2026-10-27T19:26", "ev": "alert", "kind": "timer_hint3"}
+{"t": "2026-10-27T19:42", "ev": "alert", "kind": "timer_hard_stop"}
+{"t": "2026-10-27T20:10", "ev": "no_idea", "id": "1636", "min": 88}
+{"t": "2026-10-28T13:04", "ev": "done", "id": "1363", "min": null}
+{"t": "2026-10-28T13:04", "ev": "done", "id": "1636", "min": null}
+{"t": "2026-10-28T13:13", "ev": "start", "id": "1158"}
+{"t": "2026-10-28T13:23", "ev": "alert", "kind": "timer_read"}
+{"t": "2026-10-28T13:43", "ev": "alert", "kind": "timer_no_idea"}
+{"t": "2026-10-28T13:48", "ev": "alert", "kind": "timer_budget"}
+{"t": "2026-10-28T13:50", "ev": "alert", "kind": "timer_hint2"}
+{"t": "2026-10-28T13:57", "ev": "alert", "kind": "timer_hint3"}
+{"t": "2026-10-28T14:23", "ev": "alert", "kind": "timer_hard_stop"}
+{"t": "2026-10-28T15:03", "ev": "no_idea", "id": "1158", "min": 110}
+{"t": "2026-10-28T15:54", "ev": "no_idea", "id": "1674", "min": null, "blocker": "cna't"}
+{"t": "2026-10-28T15:54", "ev": "no_idea", "id": "1674", "min": null, "blocker": "can't implement DFS."}
+{"t": "2026-10-29T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-10-29T22:56", "ev": "missed_session"}
+{"t": "2026-10-29T23:01", "ev": "start", "id": "1674"}
+{"t": "2026-10-29T23:11", "ev": "alert", "kind": "timer_read"}
+{"t": "2026-10-29T23:47", "ev": "alert", "kind": "timer_no_idea"}
+{"t": "2026-10-29T23:47", "ev": "alert", "kind": "timer_hint2"}
+{"t": "2026-10-29T23:47", "ev": "alert", "kind": "timer_hint3"}
+{"t": "2026-10-29T23:18", "ev": "no_idea", "id": "1674", "min": 17}
+{"t": "2026-10-30T20:35", "ev": "nag", "kind": "no_start"}
+{"t": "2026-10-30T22:57", "ev": "missed_session"}
+{"t": "2026-10-31T20:31", "ev": "nag", "kind": "no_start"}
+{"t": "2026-10-31T22:55", "ev": "missed_session"}
+{"t": "2026-11-01T20:33", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-01T23:02", "ev": "missed_session"}
+{"t": "2026-11-02T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-02T22:55", "ev": "missed_session"}
+{"t": "2026-11-03T20:32", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-03T22:58", "ev": "missed_session"}
+{"t": "2026-11-04T20:35", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-04T23:09", "ev": "missed_session"}
+{"t": "2026-11-05T20:35", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-05T23:11", "ev": "missed_session"}
+{"t": "2026-11-07T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-07T22:55", "ev": "missed_session"}
+{"t": "2026-11-08T20:40", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-08T22:59", "ev": "missed_session"}
+{"t": "2026-11-09T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-09T22:56", "ev": "missed_session"}
+{"t": "2026-11-10T20:39", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-10T22:59", "ev": "missed_session"}
+{"t": "2026-11-11T20:31", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-11T23:01", "ev": "missed_session"}
+{"t": "2026-11-12T20:36", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-12T23:06", "ev": "missed_session"}
+{"t": "2026-11-13T20:46", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-13T22:57", "ev": "missed_session"}
+{"t": "2026-11-21T13:27", "ev": "verdict", "id": "271A", "verdict": "COMPILATION_ERROR"}
+{"t": "2026-11-21T13:27", "ev": "wa", "id": "1672B", "verdict": "WRONG_ANSWER", "n": 1}
+{"t": "2026-11-21T13:27", "ev": "wa", "id": "1672B", "verdict": "WRONG_ANSWER", "n": 2}
+{"t": "2026-11-21T13:27", "ev": "alert", "kind": "wa_spam"}
+{"t": "2026-11-21T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-21T22:55", "ev": "missed_session"}
+{"t": "2026-11-22T20:38", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-22T22:58", "ev": "missed_session"}
+{"t": "2026-11-23T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-23T22:55", "ev": "missed_session"}
+{"t": "2026-11-24T16:56", "ev": "verdict", "id": "4A", "verdict": "COMPILATION_ERROR"}
+{"t": "2026-11-24T16:56", "ev": "wa", "id": "4A", "verdict": "WRONG_ANSWER", "n": 1}
+{"t": "2026-11-24T17:05", "ev": "verdict", "id": "4A", "verdict": "COMPILATION_ERROR"}
+{"t": "2026-11-24T17:05", "ev": "wa", "id": "4A", "verdict": "WRONG_ANSWER", "n": 2}
+{"t": "2026-11-24T17:09", "ev": "ac", "id": "4A", "subs": 3}
+{"t": "2026-11-24T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-25T20:31", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-25T22:55", "ev": "missed_session"}
+{"t": "2026-11-26T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-26T22:58", "ev": "missed_session"}
+{"t": "2026-11-27T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-27T22:57", "ev": "missed_session"}
+{"t": "2026-11-28T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-28T22:55", "ev": "missed_session"}
+{"t": "2026-11-29T20:42", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-29T23:01", "ev": "missed_session"}
+{"t": "2026-11-30T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-11-30T22:56", "ev": "missed_session"}
+{"t": "2026-12-01T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-12-01T23:04", "ev": "missed_session"}
+{"t": "2026-12-02T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-12-02T22:55", "ev": "missed_session"}
+{"t": "2026-12-03T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-12-03T23:02", "ev": "missed_session"}
+{"t": "2026-12-04T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-12-04T23:05", "ev": "missed_session"}
+{"t": "2026-12-05T20:30", "ev": "nag", "kind": "no_start"}
+{"t": "2026-12-05T22:55", "ev": "missed_session"}

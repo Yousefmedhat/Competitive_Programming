@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-28",
+  "session_start": "20:00",
+  "session_end": "23:00",
+  "cf_handle": "you_sefmedhat",
+  "problems": [
+    {"id": "1674", "judge": "cses", "name": "Subordinates (Block C)", "budget_min": 30},
+    {"id": "1679", "judge": "cses", "name": "Course Schedule (Block C)", "budget_min": 30},
+    {"id": "1131", "judge": "cses", "name": "Tree Diameter (Block C)", "budget_min": 30},
+    {"id": "1675", "judge": "cses", "name": "Road Reparation (Block C)", "budget_min": 30}
+  ],
+  "rules": {
+    "read_min": 10,
+    "no_idea_min": 30,
+    "hint_gap_min": 7,
+    "wa_spam_window_min": 5,
+    "wa_brute_force_after": 3
+  },
+  "review": [
+    {"id": "1158", "name": "Book Shop", "on": "2026-10-29", "rule": "finish the 3-book table (dp[1][1], dp[0][0]), then fix your own function top-down with memo[idx][csum]"},
+    {"id": "1636", "name": "Coin Combinations II", "on": "2026-10-31", "rule": "blank file, no peeking, 10 min target"}
+  ]
+}
