@@ -1,3 +1,13 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <math.h>
+#include <algorithm>
+#include <deque>
+#include <queue>
+using namespace std;
+#define ll long long
+#define endl "\n"
 struct XorBasis{
     int d,sz;vector<ll>basis;
     XorBasis(int n)

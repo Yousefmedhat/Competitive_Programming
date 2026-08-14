@@ -1,3 +1,43 @@
+/* =============================================================================
+ * AHO-CORASICK — match MANY patterns against ONE text in a single pass
+ * -----------------------------------------------------------------------------
+ * THE ONE THING TO REMEMBER
+ *   It is a TRIE of all patterns + FAILURE LINKS (exactly KMP's fallback idea,
+ *   generalized to a whole dictionary). Feed the text through it once; every
+ *   pattern occurrence is found on the way.
+ *
+ * USE WHEN
+ *   - "given k patterns, count occurrences of each in the text"
+ *   - "does the text contain any forbidden word?"
+ *   - DP over "the longest pattern-prefix I currently match" (spam-filter DP,
+ *     "build a string avoiding all forbidden words", etc.)
+ *
+ *   ONE pattern only -> use KMP, it is shorter.
+ *   Substring queries against one fixed text -> use a SUFFIX AUTOMATON.
+ *   Many patterns at once -> this file.
+ *
+ * COMPLEXITY : O(sum of pattern lengths * A) to build, O(|text|) to run,
+ *              plus O(nodes) to propagate. A = alphabet = 26.
+ *
+ * THE THREE STEPS (in this order, always)
+ *   1. insert() every pattern, saving the returned node index per pattern
+ *   2. build()              <- failure + output links; AFTER all inserts
+ *   3. search(text), then propagate(cnt)
+ *   Then cnt[patternNode[i]] is the number of occurrences of pattern i.
+ *
+ * GOTCHAS
+ *   - build() must come after ALL inserts. Inserting afterwards silently
+ *     corrupts the automaton.
+ *   - Alphabet is 'a'..'z' (26). Change the loops and `c - 'a'` for others.
+ *   - DUPLICATE patterns share a node — that's why isEnd is a COUNT, not a
+ *     bool. Keep the per-pattern node index from insert() and you are fine.
+ *   - propagate() must use BFS order, not raw node index order. The long
+ *     comment on propagate() below explains why; do not "simplify" it.
+ *   - Occurrence counts can exceed int for large texts; switch cnt to long long.
+ *
+ * CSES : Finding Patterns, Counting Patterns, Word Combinations (alt)
+ * ============================================================================= */
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -110,32 +150,60 @@ struct AhoCorasick {
     }
 };
 
+/* ------------------------------- DEMO ---------------------------------------
+ * Delete everything below this line when pasting into a solution.
+ * --------------------------------------------------------------------------- */
+
+// Slow reference, used here only to prove the automaton is right.
+int bruteCount(const string &text, const string &pat) {
+    int c = 0;
+    for (size_t i = 0; i + pat.size() <= text.size(); i++)
+        if (text.compare(i, pat.size(), pat) == 0) c++;
+    return c;
+}
+
 signed main() {
     ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
-    int k;
-    string text;
-    cin >> text >> k;
 
+    string text = "abababcabc";
+    vector<string> patterns;
+    patterns.push_back("ab");       // overlapping, frequent
+    patterns.push_back("abc");      // suffix-linked to "bc"
+    patterns.push_back("bc");
+    patterns.push_back("ababc");
+    patterns.push_back("xyz");      // absent
+    patterns.push_back("ab");       // DUPLICATE — shares a node with patterns[0]
+
+    int k = patterns.size();
+
+    // --- step 1: insert every pattern, keeping its end node -------------------
     AhoCorasick ac;
     vector<int> patternNode(k);
-    vector<string> patterns(k);
-
-    for (int i = 0; i < k; i++) {
-        cin >> patterns[i];
+    for (int i = 0; i < k; i++)
         patternNode[i] = ac.insert(patterns[i]);
-    }
 
-    // Build the automaton (failure + output links) after all patterns are inserted
+    // --- step 2: build failure + output links (AFTER all inserts) ------------
     ac.build();
 
-    // Count how many times the automaton visits each node while reading the text
+    // --- step 3: run the text through, then propagate counts up fail links ---
     vector<int> cnt = ac.search(text);
-
-    // Propagate counts up fail links so each pattern node has its true occurrence count
     ac.propagate(cnt);
 
-    for (int i = 0; i < k; i++)
-        cout << patterns[i] << ": " << cnt[patternNode[i]] << "\n";
+    cout << "text = " << text << "\n\n";
+    cout << "pattern | count | brute | ok\n";
+    cout << "--------+-------+-------+----\n";
+    bool allOk = true;
+    for (int i = 0; i < k; i++) {
+        int got = cnt[patternNode[i]];
+        int want = bruteCount(text, patterns[i]);
+        if (got != want) allOk = false;
+        cout << "  " << patterns[i] << string(max(0, 6 - (int)patterns[i].size()), ' ')
+             << "|   " << got << "   |   " << want << "   | "
+             << (got == want ? "OK" : "BAD") << "\n";
+    }
+    cout << "\nall counts match brute force: " << (allOk ? "yes" : "NO") << "\n";
+    cout << "note: the two \"ab\" entries share one trie node, which is why\n"
+         << "      isEnd is a counter and we keep a node index per pattern.\n";
 
     return 0;
 }

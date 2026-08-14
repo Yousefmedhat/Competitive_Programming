@@ -1,3 +1,20 @@
+/* =============================================================================
+ * ⚠️  SUPERSEDED — use "Suffix Array and LCP.cpp" instead.
+ * -----------------------------------------------------------------------------
+ * This older version is kept only so old solutions still reference something.
+ * Do NOT reach for it in a contest. Three reasons:
+ *
+ *   1. It takes `string& s` and does `s += '$'`, so it MUTATES the caller's
+ *      string as a side effect. If you use s afterwards you get the sentinel.
+ *   2. No LCP array — most suffix-array problems need one.
+ *   3. No includes and no demo, so it won't compile on its own.
+ *
+ * "Suffix Array and LCP.cpp" fixes all three, is the same O(n log n), and has
+ * distinctSubstrings() / longestRepeated() / occurrences() ready to go.
+ *
+ * Safe to delete this file once nothing you keep still includes it.
+ * ============================================================================= */
+
 void countSort(vector<int>&p,vector<int>&c)
 {
     int n=p.size();
