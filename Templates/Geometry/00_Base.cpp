@@ -71,6 +71,7 @@
 #include <functional>
 #include <sstream>
 #include <limits>
+#include <climits>
 using namespace std;
 typedef long long ll;
 typedef long double ld;
@@ -149,14 +150,40 @@ ld safeAsin(ld x) { return asinl(max((ld)-1, min((ld)1, x))); }
 // prints x with d decimals and never prints "-0.000000" (judges may reject it)
 void printLd(ld x, int d = 9) {
   if (fabsl(x) < 0.5L * powl(10.0L, -d)) x = 0;   // anything that rounds to zero -> +0
-  cout << fixed << setprecision(d) << x;
+  cout << fixed << setprecision((int)d) << x;
 }
 
-// ---- __int128 when ll overflows (see OVERFLOW TABLE) ------------------------
-// cast BEFORE multiplying:  (__int128)a * b, not (__int128)(a * b).
-// cin/cout can't read/print __int128: read ll, compare results, print as ll if it fits.
-typedef __int128 lll;
-int crossSign128(ll ax, ll ay, ll bx, ll by) {     // sign of ax*by - ay*bx without overflow
-  lll v = (lll)ax * by - (lll)ay * bx;
-  return (v > 0) - (v < 0);
+// ---- when ll overflows (see OVERFLOW TABLE) -----------------------------------
+// !! 32-BIT JUDGES (e.g. Codeforces "GNU G++ 32 bit") have NO __int128: the line
+//    "typedef __int128" alone is a compile error that breaks the WHOLE file.
+//    Always submit with a 64-bit compiler (e.g. GNU G++20 64 bit). The guard below
+//    keeps the template compiling either way.
+#ifdef __SIZEOF_INT128__
+typedef __int128 lll;   // cast BEFORE multiplying: (lll)a * b, not (lll)(a * b).
+#endif                  // cin/cout can't read/print it: read ll, print as ll if it fits.
+
+// sign of a*b - c*d, EXACT for any ll values, no __int128 needed (works on 32-bit too).
+// How: compare signs first; if equal, compare |a||b| with |c||d| as 128-bit numbers
+// built from 32-bit halves (schoolbook multiplication, like on paper with 2 "digits").
+typedef unsigned long long ull;
+void mulU(ull a, ull b, ull& hi, ull& lo) {          // a * b = hi * 2^64 + lo
+  const ull M = 0xffffffffULL;
+  ull a0 = a & M, a1 = a >> 32, b0 = b & M, b1 = b >> 32;
+  ull p00 = a0 * b0, p01 = a0 * b1, p10 = a1 * b0, p11 = a1 * b1;
+  ull mid = (p00 >> 32) + (p01 & M) + (p10 & M);     // carries into the upper half
+  lo = (p00 & M) | (mid << 32);
+  hi = p11 + (p01 >> 32) + (p10 >> 32) + (mid >> 32);
 }
+int prodCmp(ll a, ll b, ll c, ll d) {
+  int s1 = (a > 0) - (a < 0), s2 = (c > 0) - (c < 0);
+  s1 *= (b > 0) - (b < 0);  s2 *= (d > 0) - (d < 0);  // sign of each product
+  if (s1 != s2) return s1 > s2 ? 1 : -1;
+  if (s1 == 0) return 0;                              // both products are 0
+  auto mag = [](ll x) { return x < 0 ? 0ULL - (ull)x : (ull)x; };   // |x| (safe for LLONG_MIN)
+  ull h1, l1, h2, l2;
+  mulU(mag(a), mag(b), h1, l1);
+  mulU(mag(c), mag(d), h2, l2);
+  int m = (h1 != h2) ? (h1 > h2 ? 1 : -1) : (l1 != l2 ? (l1 > l2 ? 1 : -1) : 0);
+  return s1 > 0 ? m : -m;                             // both negative: bigger size = smaller value
+}
+int crossSign128(ll ax, ll ay, ll bx, ll by) { return prodCmp(ax, by, ay, bx); }   // sign of cross

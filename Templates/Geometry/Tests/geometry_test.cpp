@@ -1,6 +1,7 @@
 // Brute-force tests for every geometry template.  Build from Templates/Geometry:
 //   g++ -std=c++17 -O2 -Wall Tests/geometry_test.cpp -o gt && ./gt
 //   exact mode: g++ -std=c++17 -O2 -DEXACT_TEST Tests/geometry_test.cpp -o gte && ./gte
+#include <climits>
 #include "../00_Base.cpp"
 #include "../01_Lines.cpp"
 #include "../02_Polygons.cpp"
@@ -336,6 +337,15 @@ void testFormulas() {
   CHECK(near(ternaryMin([](ld x) { return (x - 3) * (x - 3); }, -100, 100), 3), "ternary");
   CHECK(near(bsReal([](ld x) { return x * x >= 2; }, 0, 2), sqrtl(2)), "bsReal");
   CHECK(near(simpson([](ld x) { return sinl(x); }, 0, PI), 2), "simpson");
+  // prodCmp vs __int128 on random and extreme values
+  for (int it = 0; it < 200000; it++) {
+    ll v[4];
+    for (ll& x : v) { int k = rnd(0, 3); x = k == 0 ? rnd(-5, 5) : k == 1 ? rnd(LLONG_MIN, LLONG_MAX) : k == 2 ? (rnd(0, 1) ? LLONG_MAX : LLONG_MIN) : rnd(-3000000000LL, 3000000000LL); }
+#ifdef __SIZEOF_INT128__
+    lll r = (lll)v[0] * v[1] - (lll)v[2] * v[3];
+    CHECK(prodCmp(v[0], v[1], v[2], v[3]) == (r > 0) - (r < 0), "prodCmp");
+#endif
+  }
   stringstream ss; auto old = cout.rdbuf(ss.rdbuf()); printLd(-1e-12, 6); cout.rdbuf(old);
   CHECK(ss.str() == "0.000000", "printLd -0");
 }

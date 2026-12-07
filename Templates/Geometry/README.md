@@ -11,6 +11,7 @@ No `main()` inside the files. No `bits/stdc++.h`.
 
 **Compiler:** builds with C++11 or newer (tested with clang++ `-std=c++11/14/17`). `gcd` is the template's own
 `gcdll`, because `std::gcd` needs `-std=c++17`, and VS Code Code Runner on a Mac compiles as C++14 by default.
+**Submit with a 64-bit compiler** (e.g. Codeforces "GNU G++20 64 bit"): 32-bit ones have no `__int128`.
 To get C++17 anyway, add `-std=c++17` to Code Runner's `code-runner.executorMap` → `cpp`.
 
 ```bash
@@ -117,6 +118,7 @@ EPS rules:
 | 10 | **CW vs CCW** input polygon | negative area, `inConvex`/half-planes wrong | `makeCCW` |
 | 11 | **unbounded** region | half-plane gives garbage | `addBox` |
 | 12 | `long double` on Apple Silicon = `double` | local ≠ judge | test exact parts in `ll` |
+| 13 | **32-bit judge**: no `__int128` | compile error on the `typedef` line | guarded by `#ifdef __SIZEOF_INT128__`; `crossSign128`/`prodCmp` work without it. **Always submit with a 64-bit compiler (e.g. GNU G++20 64 bit).** |
 
 ---
 
