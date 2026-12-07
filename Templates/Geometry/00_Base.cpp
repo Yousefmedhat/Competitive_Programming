@@ -65,7 +65,7 @@
 #include <map>
 #include <string>
 #include <algorithm>
-#include <numeric>     // gcd (C++17)
+#include <numeric>
 #include <random>
 #include <chrono>
 #include <functional>
@@ -93,6 +93,8 @@ struct P {
   bool operator==(P o) const { return sgn(x - o.x) == 0 && sgn(y - o.y) == 0; }
   bool operator!=(P o) const { return !(*this == o); }
   // sort order: by x, then by y (left-to-right, bottom-to-top). Used by hull, unique.
+  // !! with EPS this is not a perfect sort order if DIFFERENT points are closer than EPS
+  //    (never happens with integer or few-decimal input). Exact mode (ll) is always fine.
   bool operator<(P o) const {
     if (sgn(x - o.x) != 0) return x < o.x;
     return sgn(y - o.y) < 0;
@@ -131,6 +133,10 @@ ld angleBetween(P a, P b) { return atan2l(fabsl((ld)cross(a, b)), (ld)dot(a, b))
 ld ccwAngle(P a, P b) { ld t = atan2l((ld)cross(a, b), (ld)dot(a, b)); if (t < 0) t += 2 * PI; return t; }
 // angle at vertex b in the corner a-b-c, in [0, pi]
 ld angleAt(P a, P b, P c) { return angleBetween(a - b, c - b); }
+
+// gcd of two integers. Own version on purpose: std::gcd needs C++17, and Apple
+// clang without -std=c++17 says "use of undeclared identifier 'gcd'".
+ll gcdll(ll a, ll b) { a = llabs(a); b = llabs(b); while (b) { ll t = a % b; a = b; b = t; } return a; }
 
 // ---- safe math --------------------------------------------------------------
 // sqrt/acos/asin of a value that should be 0 or 1 but came out as -1e-17 or 1.0000000001

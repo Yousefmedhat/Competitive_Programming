@@ -157,7 +157,7 @@ void perpBisector(P a, P b, P& p1, P& p2) {
 //   undirected = true: also make (-1,-2) match (1,2) (a LINE has no arrow head).
 //   MODIFY: undirected = false when direction matters (rays, "same direction").
 pair<ll, ll> dirKey(ll dx, ll dy, bool undirected = true) {
-  ll g = gcd(llabs(dx), llabs(dy));              // gcd(0,0) = 0 -> caller must avoid (0,0)
+  ll g = gcdll(llabs(dx), llabs(dy));              // gcdll(0,0) = 0 -> caller must avoid (0,0)
   dx /= g; dy /= g;
   if (undirected && (dx < 0 || (dx == 0 && dy < 0))) { dx = -dx; dy = -dy; }
   return {dx, dy};

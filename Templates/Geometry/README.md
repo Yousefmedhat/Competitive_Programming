@@ -9,6 +9,10 @@ check its edge cases against the statement, paste.
 struct), then the files you need in number order (each header says `NEEDS:`).
 No `main()` inside the files. No `bits/stdc++.h`.
 
+**Compiler:** builds with C++11 or newer (tested with clang++ `-std=c++11/14/17`). `gcd` is the template's own
+`gcdll`, because `std::gcd` needs `-std=c++17`, and VS Code Code Runner on a Mac compiles as C++14 by default.
+To get C++17 anyway, add `-std=c++17` to Code Runner's `code-runner.executorMap` → `cpp`.
+
 ```bash
 # run all brute-force tests (2.4 million checks, ~20 s)
 g++ -std=c++17 -O2 -Wall Tests/geometry_test.cpp -o gt && ./gt

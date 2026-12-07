@@ -342,7 +342,7 @@ void testExact() {
   for (int it = 0; it < 20000; it++) {
     P a = rp(C), b = rp(C), c = rp(C);
     // a point exactly on segment ab: a + k*(b-a)/g with integer steps
-    P v = b - a; ll g = gcd(llabs(v.x), llabs(v.y)); if (g == 0) continue;
+    P v = b - a; ll g = gcdll(llabs(v.x), llabs(v.y)); if (g == 0) continue;
     P step = P(v.x / g, v.y / g); ll k = rnd(0, g);
     P on = a + step * k, off = on + perp(step);
     if (llabs(off.x) > C || llabs(off.y) > C) continue;   // keep every input inside the bound

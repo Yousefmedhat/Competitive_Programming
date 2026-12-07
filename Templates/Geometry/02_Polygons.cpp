@@ -127,13 +127,13 @@ P centroid(const vector<P>& p) {
 }
 
 // Integer points ON the boundary: the segment (0,0)->(dx,dy) passes through
-// gcd(|dx|,|dy|) + 1 lattice points; each edge contributes gcd (not counting its start twice).
+// gcdll(|dx|,|dy|) + 1 lattice points; each edge contributes gcd (not counting its start twice).
 ll boundaryLattice(const vector<P>& p) {
   ll b = 0;
   int n = p.size();
   for (int i = 0; i < n; i++) {
     P d = p[(i + 1) % n] - p[i];
-    b += gcd(llabs((ll)d.x), llabs((ll)d.y));
+    b += gcdll(llabs((ll)d.x), llabs((ll)d.y));
   }
   return b;
 }
