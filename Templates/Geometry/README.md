@@ -31,6 +31,7 @@ g++ -std=c++17 -O2 -Wall Tests/geometry_test.cpp -o gt && ./gt
 | "distance from point to line / segment" | `distLine`, `distSeg`, `distRay` | 01 |
 | "mirror", "bounce", "reflection" | `reflect` | 01 |
 | "foot of perpendicular", "closest point on a line" | `project` | 01 |
+| "closest point on a segment / ray" | `projectSeg` (ray: MODIFY inside) | 01 |
 | count parallel / perpendicular / collinear things (integers) | `dirKey` in a map | 01 |
 | "area of polygon" | `area2` (exact ×2), `area` | 02 |
 | "is the point inside the polygon" | `inPolygon` (any), `inConvex` (convex, O(log n)) | 02 |

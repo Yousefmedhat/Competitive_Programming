@@ -20,7 +20,8 @@
  *   intersectParams(..)    t, s of two lines (the general tool)     [LD]
  *   lineLine(a,b,c,d,out)  intersection point of two LINES          [LD]
  *   segSegPoints(a,b,c,d)  0, 1 or 2 points (2 = overlap's ends)    [LD]
- *   project(p,a,b)         foot of perpendicular from p on line     [LD]
+ *   project(p,a,b)         foot of perpendicular from p on LINE     [LD]
+ *   projectSeg(p,a,b)      closest point to p ON THE SEGMENT [a,b]  [LD]
  *   reflect(p,a,b)         mirror image of p across the line        [LD]
  *   distLine / distSeg / distRay / distSegSeg                       [LD]
  *   lineEq(a,b,A,B,C)      A*x + B*y + C = 0 through a,b            [EXACT]
@@ -113,6 +114,22 @@ P project(P p, P a, P b) {
   ld t = (ld)dot(p - a, v) / norm2(v);
   return a + v * t;
 }
+// Closest point to p on the SEGMENT [a,b]. Same t as project, but the point can't
+// leave the segment, so clamp t into [0,1]: t < 0 -> a, t > 1 -> b.
+//   | t from project | closest point on segment |
+//   | t < 0          | a (p is "behind" a)      |
+//   | 0 <= t <= 1    | the foot, a + t*v        |
+//   | t > 1          | b (p is "past" b)        |
+// MODIFY: RAY from a through b -> t = max(0, t) only (no upper limit).
+P projectSeg(P p, P a, P b) {
+  P v = b - a;
+  if (sgn(norm2(v)) == 0) return a;              // degenerate segment (a == b): it IS the point a
+  ld t = (ld)dot(p - a, v) / norm2(v);
+  t = max((ld)0, min((ld)1, t));
+  return a + v * t;
+}
+// distSeg(p, a, b) == dist(p, projectSeg(p, a, b)).
+
 // Mirror p across LINE ab: go to the foot, then the same distance again.
 P reflect(P p, P a, P b) { return project(p, a, b) * 2 - p; }
 

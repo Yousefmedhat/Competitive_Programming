@@ -52,6 +52,11 @@ void testLines() {
     // distSeg brute: sample t
     ld best = 1e18; for (int k = 0; k <= 2000; k++) { ld t = k / 2000.0L; best = min(best, len(p - (a + (b - a) * t))); }
     CHECK(distSeg(p, a, b) <= best + 1e-9 && distSeg(p, a, b) >= best - 0.05 * C, "distSeg");
+    // projectSeg: on the segment, distance matches distSeg, and no sampled point is closer
+    P ps = projectSeg(p, a, b);
+    CHECK(distSeg(ps, a, b) < 1e-9 && near(dist(p, ps), distSeg(p, a, b)), "projectSeg");
+    CHECK(dist(p, ps) <= best + 1e-9, "projectSeg not closest");
+    CHECK(projectSeg(p, a, a) == a, "projectSeg degenerate");
     // distRay <= distSeg, and >= distLine
     CHECK(distRay(p, a, b) <= distSeg(p, a, b) + 1e-9 && distRay(p, a, b) >= distLine(p, a, b) - 1e-9, "distRay");
     // intersectParams agree with lineLine
